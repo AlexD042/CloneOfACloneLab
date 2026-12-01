@@ -18,19 +18,35 @@ public:
 		height = other.height;
 		depth = other.depth + 1;
 		
-		if (std::rand() % 100 < other.depth * 10) {
+		if (std::rand() % 100 < depth * 10) {
 			int randomNumber = std::rand() % 100 + 1;
-			name = other.name + static_cast<char>(randomNumber);
-			age = other.age + randomNumber;
-			height = other.height + randomNumber;
+			name += static_cast<char>('a' + (std::rand() % 26));
+			age += randomNumber;
+			height += randomNumber;
 		}
 	}
 
+	Person& operator=(const Person& other) {
+		name = other.name;
+		age = other.age;
+		height = other.height;			
+		depth = other.depth + 1;
+
+		if (std::rand() % 100 < depth * 10) {
+			int randomNumber = std::rand() % 100 + 1;
+			name += static_cast<char>('a' + (std::rand() % 26));
+			age += randomNumber;
+			height += randomNumber;
+		}
+		
+		return *this;
+	}
+
 	void print() const {
-		std::cout << "Name: " << name << '\n';
-		std::cout << "Age: " << age << '\n';
-		std::cout << "Height: " << height << '\n';
-		std::cout << "Depth: " << depth << "\n\n";
+		std::cout << "Name: " << name << '\n'
+		          << "Age: " << age << '\n'
+		          << "Height: " << height << '\n'
+		          << "Depth: " << depth << "\n\n";
  	}
 };
 
@@ -46,7 +62,7 @@ int main() {
 	Person p3 = Person(p2);
 	p3.print();
 
-	Person p4 = Person(p3);
+	Person p4 = p3;
 	p4.print();
 
 	Person p5 = Person(p4);
