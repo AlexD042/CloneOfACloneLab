@@ -62,7 +62,8 @@ int main() {
 	Person p3 = Person(p2);
 	p3.print();
 
-	Person p4 = p3;
+	Person p4("name", 0, 0);
+	p4 = p3;
 	p4.print();
 
 	Person p5 = Person(p4);
